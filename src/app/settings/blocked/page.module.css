@@ -1,0 +1,101 @@
+.screen {
+    min-height: 100vh;
+    background: var(--color-bg-primary);
+}
+
+.content {
+    padding: var(--space-lg);
+}
+
+/* Empty State */
+.emptyState {
+    text-align: center;
+    padding: var(--space-3xl) var(--space-lg);
+}
+
+.emptyIcon {
+    font-size: 64px;
+    display: block;
+    margin-bottom: var(--space-lg);
+}
+
+.emptyTitle {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.emptyText {
+    font-size: var(--text-base);
+    color: var(--color-text-tertiary);
+    line-height: 1.6;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+/* User List */
+.userList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.userItem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.userAvatar {
+    width: 44px;
+    height: 44px;
+    background: var(--color-bg-elevated);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    flex-shrink: 0;
+}
+
+.userInfo {
+    flex: 1;
+}
+
+.userName {
+    display: block;
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.userHandle {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--color-text-tertiary);
+}
+
+.unblockButton {
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.unblockButton:hover {
+    background: var(--color-error);
+    border-color: var(--color-error);
+    color: #fff;
+}

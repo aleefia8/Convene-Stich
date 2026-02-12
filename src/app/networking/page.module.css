@@ -1,0 +1,240 @@
+.screen {
+    min-height: 100vh;
+    padding: var(--space-lg);
+    padding-bottom: 100px;
+    background: var(--color-bg-primary);
+}
+
+/* Stats */
+.stats {
+    display: flex;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+}
+
+.statCard {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-md);
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.statValue {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.statLabel {
+    font-size: var(--text-xs);
+    color: var(--color-text-tertiary);
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    background: transparent;
+    border: none;
+    color: var(--color-text-tertiary);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    position: relative;
+}
+
+.tab:hover {
+    color: var(--color-text-primary);
+}
+
+.tabActive {
+    color: var(--color-primary);
+}
+
+.tabActive::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--color-primary);
+}
+
+.badge {
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    background: var(--color-primary);
+    color: #000;
+    border-radius: var(--radius-full);
+}
+
+/* Connections List */
+.connectionsList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.connectionCard,
+.pendingCard {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--color-primary) 0%, #E5B441 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #000;
+    font-size: var(--text-lg);
+}
+
+.connectionInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+.connectionName {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-xs);
+}
+
+.connectionRole {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-xs);
+}
+
+.connectionMeta {
+    font-size: var(--text-xs);
+    color: var(--color-text-tertiary);
+}
+
+.connectionReason {
+    font-size: var(--text-xs);
+    color: var(--color-primary);
+    font-style: italic;
+}
+
+.messageButton {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.messageButton:hover {
+    background: var(--color-bg-elevated);
+    color: var(--color-primary);
+}
+
+.messageButton svg {
+    width: 18px;
+    height: 18px;
+}
+
+.connectButton {
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    background: var(--color-primary);
+    color: #000;
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    flex-shrink: 0;
+}
+
+.connectButton:hover {
+    background: var(--color-primary-hover);
+}
+
+/* Pending */
+.pendingCard {
+    flex-wrap: wrap;
+}
+
+.requestMessage {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    font-style: italic;
+    margin-top: var(--space-sm);
+    line-height: 1.4;
+}
+
+.requestActions {
+    display: flex;
+    gap: var(--space-sm);
+    width: 100%;
+    margin-top: var(--space-md);
+    padding-left: 60px;
+}
+
+.acceptButton,
+.declineButton {
+    flex: 1;
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.acceptButton {
+    background: var(--color-primary);
+    color: #000;
+    border: none;
+}
+
+.acceptButton:hover {
+    background: var(--color-primary-hover);
+}
+
+.declineButton {
+    background: transparent;
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+}
+
+.declineButton:hover {
+    background: var(--color-bg-card);
+}

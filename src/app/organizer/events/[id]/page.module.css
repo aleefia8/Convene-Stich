@@ -1,0 +1,208 @@
+.screen {
+    min-height: 100vh;
+    padding: var(--space-lg);
+    padding-bottom: 100px;
+    background: var(--color-bg-primary);
+}
+
+.header {
+    margin-bottom: var(--space-xl);
+}
+
+.backLink {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--color-text-tertiary);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-md);
+    transition: color var(--transition-base);
+}
+
+.backLink:hover {
+    color: var(--color-primary);
+}
+
+.backLink svg {
+    width: 16px;
+    height: 16px;
+}
+
+.titleRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-md);
+}
+
+.eventTitle {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-xs);
+}
+
+.eventMeta {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+}
+
+.statusBadge {
+    padding: var(--space-xs) var(--space-md);
+    font-size: 10px;
+    font-weight: 700;
+    background: var(--color-success);
+    color: #000;
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Stats Grid */
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+}
+
+.statCard {
+    padding: var(--space-lg);
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    text-align: center;
+}
+
+.statValue {
+    display: block;
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--space-xs);
+}
+
+.statLabel {
+    font-size: var(--text-xs);
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Action Buttons */
+.actionGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+    margin-bottom: var(--space-2xl);
+}
+
+.actionButton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-xl) var(--space-md);
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    color: var(--color-text-primary);
+    text-decoration: none;
+    transition: all var(--transition-base);
+}
+
+.actionButton:hover {
+    border-color: var(--color-primary);
+    background: var(--color-bg-card);
+    transform: translateY(-2px);
+}
+
+.actionIcon {
+    width: 24px;
+    height: 24px;
+    color: var(--color-primary);
+}
+
+.actionLabel {
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+/* Attendee List Section */
+.section {
+    margin-bottom: var(--space-2xl);
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-lg);
+}
+
+.sectionTitle {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.viewAll {
+    font-size: var(--text-sm);
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.attendeeList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.attendeeCard {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--color-bg-elevated);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+}
+
+.attendeeInfo {
+    flex: 1;
+}
+
+.attendeeName {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.attendeeEmail {
+    font-size: var(--text-xs);
+    color: var(--color-text-tertiary);
+}
+
+.checkInBadge {
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: var(--radius-full);
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--color-success);
+    text-transform: uppercase;
+}

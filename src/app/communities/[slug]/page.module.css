@@ -1,0 +1,131 @@
+.screen {
+    min-height: 100vh;
+    background-color: var(--color-background-primary);
+    padding-bottom: 100px;
+}
+
+.hero {
+    padding: 0 0 40px;
+    background: linear-gradient(to bottom, var(--color-background-secondary), var(--color-background-primary));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.banner {
+    width: 100%;
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 32px;
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: 800;
+    color: #000;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.name {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--color-text-primary);
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+}
+
+.memberCount {
+    font-size: 16px;
+    color: var(--color-text-tertiary);
+    margin-bottom: 20px;
+}
+
+.tags {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.tag {
+    background-color: var(--color-background-tertiary);
+    color: var(--color-text-secondary);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--color-border);
+}
+
+.content {
+    padding: 32px 24px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.section {
+    margin-bottom: 40px;
+}
+
+.sectionTitle {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 16px;
+}
+
+.description {
+    font-size: 16px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+.emptyState {
+    background-color: var(--color-background-secondary);
+    border: 1px dashed var(--color-border);
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    color: var(--color-text-tertiary);
+}
+
+.ctaContainer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 24px;
+    background: linear-gradient(to top, var(--color-background-primary) 80%, transparent);
+    z-index: 10;
+}
+
+.joinButton {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    display: block;
+    background-color: #ffd700;
+    color: #000;
+    padding: 18px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.joinButton:hover {
+    transform: scale(1.02);
+}
