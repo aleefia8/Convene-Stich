@@ -7,7 +7,7 @@ export default function LandingPage() {
     <div className={styles.screen}>
       <LogoHeader />
 
-      <main className={styles.main}>
+      <main className={`${styles.main} container-md`}>
         <div className={styles.hero}>
           <div className={styles.heroContent}>
             <h1 className={styles.headline}>
@@ -25,41 +25,41 @@ export default function LandingPage() {
         </div>
 
         <div className={styles.ctas}>
-          <Link href="/auth" className={styles.primaryButton}>
+          <Link href="/auth" className="btn btn-primary btn-lg btn-full">
             Get Started
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: '20px', height: '20px', marginLeft: 'var(--space-2)' }}>
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
           </Link>
-          <Link href="/explore" className={styles.secondaryButton}>
+          <Link href="/explore" className="btn btn-secondary btn-lg btn-full">
             Explore Events
           </Link>
         </div>
 
-        <div className={styles.features}>
-          <div className={styles.feature}>
+        <div className={`${styles.features} container-lg`}>
+          <div className={`${styles.feature} card`}>
             <div className={styles.featureIcon}>🎟️</div>
-            <h3 className={styles.featureTitle}>Smart Ticketing</h3>
+            <h2 className={styles.featureTitle}>Smart Ticketing</h2>
             <p className={styles.featureDescription}>Community pricing, pay-it-forward tickets, and sponsor-backed access.</p>
           </div>
-          <div className={styles.feature}>
+          <div className={`${styles.feature} card`}>
             <div className={styles.featureIcon}>🔍</div>
-            <h3 className={styles.featureTitle}>Discovery</h3>
+            <h2 className={styles.featureTitle}>Discovery</h2>
             <p className={styles.featureDescription}>Find events by tech stack, career stage, and location.</p>
           </div>
-          <div className={styles.feature}>
+          <div className={`${styles.feature} card`}>
             <div className={styles.featureIcon}>🤝</div>
-            <h3 className={styles.featureTitle}>Networking</h3>
+            <h2 className={styles.featureTitle}>Networking</h2>
             <p className={styles.featureDescription}>Safe, opt-in connections before, during, and after events.</p>
           </div>
-          <div className={styles.feature}>
+          <div className={`${styles.feature} card`}>
             <div className={styles.featureIcon}>📊</div>
-            <h3 className={styles.featureTitle}>Impact</h3>
+            <h2 className={styles.featureTitle}>Impact</h2>
             <p className={styles.featureDescription}>Prove your community's value with real data sponsors care about.</p>
           </div>
         </div>
 
-        <div className={styles.socialProof}>
+        <div className={`${styles.socialProof} container-sm`}>
           <p className={styles.socialText}>Trusted by communities across the nation</p>
           <div className={styles.communities}>
             <span className={styles.communityBadge}>Black iOS Devs</span>

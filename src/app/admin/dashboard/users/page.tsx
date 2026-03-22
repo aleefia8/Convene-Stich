@@ -54,7 +54,8 @@ export default function UsersAdminPage() {
                             <span className={styles.statusActive}>{user.role}</span>
                             <div className={styles.actions}>
                                 <button className={styles.actionBtn}>Edit</button>
-                                <button className={styles.actionBtnDestructive}>Suspend</button>
+                                <button className={styles.actionBtn}>Reset Password</button>
+                                <button className={styles.actionBtnDestructive}>Suspend User</button>
                             </div>
                         </div>
                     ))}

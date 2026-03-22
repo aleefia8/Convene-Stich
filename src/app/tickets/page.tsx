@@ -28,7 +28,7 @@ const pastTickets = [
 
 export default function TicketsPage() {
     return (
-        <div className={styles.screen}>
+        <div className={`${styles.screen} container-md`}>
             <header className={styles.header}>
                 <h1 className={styles.title}>My Tickets</h1>
             </header>

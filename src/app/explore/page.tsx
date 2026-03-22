@@ -18,12 +18,12 @@ export default function ExplorePage() {
     const [showFilters, setShowFilters] = useState(false);
 
     return (
-        <div className={styles.screen}>
-            <header className={styles.header}>
+        <div className={`${styles.screen} container-lg`}>
+            <header className={`${styles.header} container-md`}>
                 <div className={styles.headerTitleRow}>
                     <h1 className={styles.title}>Explore</h1>
-                    <Link href="/events/create" className={styles.createButton}>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <Link href="/events/create" className="btn btn-primary btn-icon btn-sm">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ width: '16px', height: '16px' }}>
                             <path d="M12 5v14M5 12h14" />
                         </svg>
                     </Link>
@@ -45,7 +45,7 @@ export default function ExplorePage() {
             </header>
 
             {/* Search Bar */}
-            <div className={styles.searchContainer}>
+            <div className={`${styles.searchContainer} container-sm`}>
                 <svg className={styles.searchIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <circle cx="11" cy="11" r="8" />
                     <path d="m21 21-4.35-4.35" />
@@ -58,12 +58,13 @@ export default function ExplorePage() {
             </div>
 
             {/* Tech Stack Filters */}
-            <div className={styles.filterScroll}>
+            <div className={`${styles.filterScroll} container-md`}>
                 {filterCategories.techStack.map((tech) => (
                     <button
                         key={tech}
-                        className={`${styles.filterChip} ${selectedTech === tech ? styles.filterChipActive : ''}`}
+                        className={`${styles.filterChip} ${selectedTech === tech ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm'}`}
                         onClick={() => setSelectedTech(tech)}
+                        style={{ borderRadius: 'var(--radius-full)', padding: 'var(--space-2) var(--space-5)', height: 'auto' }}
                     >
                         {tech}
                     </button>
@@ -71,7 +72,7 @@ export default function ExplorePage() {
             </div>
 
             {/* Recommended Section */}
-            <section className={styles.section}>
+            <section className={`${styles.section} container-lg`}>
                 <div className={styles.sectionHeader}>
                     <h2 className={styles.sectionTitle}>Recommended for You</h2>
                     <span className={styles.resultCount}>12 events</span>
@@ -79,7 +80,7 @@ export default function ExplorePage() {
 
                 <div className={styles.eventList}>
                     {events.map((event) => (
-                        <Link href={`/events/${event.id}`} key={event.id} className={styles.eventCard}>
+                        <Link href={`/events/${event.id}`} key={event.id} className={`${styles.eventCard} card`} style={{ padding: 'var(--space-4)' }}>
                             <div className={styles.eventImageContainer}>
                                 <div
                                     className={styles.eventImage}

@@ -25,7 +25,7 @@ const sponsors = [
 
 export default function OrganizerSponsorsPage() {
     return (
-        <div className={styles.screen}>
+        <div className={`${styles.screen} container-lg`}>
             <header className={styles.header}>
                 <div className={styles.hubBadge}>ORGANIZER HUB</div>
                 <h1 className={styles.title}>Sponsors</h1>

@@ -1,26 +1,32 @@
-/* Explore Page - Premium Styling */
+/* Explore Page — Apple-Inspired */
 
 .screen {
     min-height: 100vh;
-    padding: var(--space-5);
-    padding-bottom: 120px;
+    padding: var(--space-6);
+    padding-bottom: var(--space-16);
     background: var(--color-bg-primary);
-    animation: fadeIn 0.5s var(--ease-out-expo);
+    animation: fadeIn 0.4s var(--ease-apple);
+}
+
+@media (min-width: 768px) {
+    .screen {
+        padding: var(--space-10) var(--space-8);
+        padding-bottom: var(--space-20);
+        margin: 0 auto;
+    }
 }
 
 .header {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
-    margin-bottom: var(--space-5);
-    padding-top: var(--space-2);
+    margin-bottom: var(--space-6);
 }
 
 .headerTitleRow {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 100%;
 }
 
 .createButton {
@@ -29,17 +35,17 @@
     justify-content: center;
     width: 40px;
     height: 40px;
-    background: var(--color-bg-tertiary);
+    background: var(--color-bg-secondary);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-full);
     color: var(--color-primary);
-    transition: all var(--transition-base);
+    transition: all var(--transition-fast);
+    text-decoration: none;
 }
 
 .createButton:hover {
-    background: var(--color-bg-card);
-    border-color: var(--color-primary);
-    transform: scale(1.05);
+    background: var(--color-bg-hover);
+    border-color: var(--color-border-hover);
 }
 
 .createButton svg {
@@ -49,43 +55,41 @@
 
 .title {
     font-family: var(--font-display);
-    font-size: var(--text-2xl);
-    font-weight: var(--weight-bold);
+    font-size: var(--text-3xl);
+    font-weight: var(--weight-semibold);
     color: var(--color-text-primary);
-    letter-spacing: var(--tracking-tight);
+    letter-spacing: var(--tracking-tighter);
 }
 
 .filterToggle {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    padding: var(--space-3) var(--space-4);
+    padding: var(--space-2) var(--space-4);
     font-size: var(--text-sm);
     font-weight: var(--weight-medium);
-    background: var(--color-bg-tertiary);
+    background: var(--color-bg-secondary);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-full);
     color: var(--color-text-secondary);
     cursor: pointer;
-    transition: all var(--transition-base);
+    transition: all var(--transition-fast);
 }
 
 .filterToggle:hover {
-    background: var(--color-bg-card);
     border-color: var(--color-border-hover);
     color: var(--color-text-primary);
-    transform: translateY(-1px);
 }
 
 .filterToggle svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
 }
 
-/* Premium Search */
+/* Search */
 .searchContainer {
     position: relative;
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-6);
 }
 
 .searchIcon {
@@ -93,8 +97,8 @@
     left: var(--space-4);
     top: 50%;
     transform: translateY(-50%);
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     color: var(--color-text-muted);
     transition: color var(--transition-fast);
 }
@@ -105,15 +109,14 @@
 
 .searchInput {
     width: 100%;
-    padding: var(--space-4) var(--space-4) var(--space-4) 52px;
+    padding: var(--space-3) var(--space-4) var(--space-3) 48px;
     font-family: var(--font-primary);
     font-size: var(--text-base);
-    background: var(--color-bg-tertiary);
-    border: 1.5px solid var(--color-border);
-    border-radius: var(--radius-xl);
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
     color: var(--color-text-primary);
     transition: all var(--transition-base);
-    box-shadow: var(--shadow-inner);
 }
 
 .searchInput:hover {
@@ -123,22 +126,26 @@
 .searchInput:focus {
     outline: none;
     border-color: var(--color-primary);
-    background: var(--color-bg-card);
-    box-shadow: var(--shadow-inner), 0 0 0 4px var(--color-primary-light);
+    background: var(--color-bg-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-light);
 }
 
 .searchInput::placeholder {
     color: var(--color-text-muted);
 }
 
-/* Premium Filter Chips */
+/* Filter Chips */
 .filterScroll {
     display: flex;
-    gap: var(--space-3);
+    gap: var(--space-2);
     overflow-x: auto;
     scrollbar-width: none;
-    margin: 0 calc(-1 * var(--space-5));
-    padding: var(--space-1) var(--space-5) var(--space-5);
+    margin: 0 calc(-1 * var(--space-6));
+    padding: var(--space-1) var(--space-6) var(--space-5);
+}
+
+.filterScroll::-webkit-scrollbar {
+    display: none;
 }
 
 @media (min-width: 768px) {
@@ -150,64 +157,57 @@
 
     .filterScroll {
         margin: 0;
-        padding: 0;
+        padding: var(--space-1) 0 var(--space-5);
         overflow: visible;
         flex-wrap: wrap;
     }
 }
 
-.filterScroll::-webkit-scrollbar {
-    display: none;
-}
-
 .filterChip {
     flex-shrink: 0;
-    padding: var(--space-3) var(--space-5);
+    padding: var(--space-2) var(--space-4);
     font-size: var(--text-sm);
     font-weight: var(--weight-medium);
-    background: var(--color-bg-tertiary);
+    background: var(--color-bg-secondary);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-full);
     color: var(--color-text-secondary);
     cursor: pointer;
-    transition: all var(--transition-base);
+    transition: all var(--transition-fast);
 }
 
 .filterChip:hover {
     border-color: var(--color-border-hover);
-    background: var(--color-bg-card);
     color: var(--color-text-primary);
-    transform: translateY(-2px);
 }
 
 .filterChipActive {
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    background: var(--color-primary);
     border-color: var(--color-primary);
     color: var(--color-text-inverse);
-    box-shadow: 0 4px 12px rgba(245, 196, 81, 0.25);
 }
 
 .filterChipActive:hover {
-    background: linear-gradient(135deg, var(--color-primary-hover) 0%, var(--color-primary) 100%);
+    background: var(--color-primary-hover);
     color: var(--color-text-inverse);
 }
 
 /* Section */
 .section {
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-10);
 }
 
 .sectionHeader {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-6);
 }
 
 .sectionTitle {
     font-family: var(--font-display);
-    font-size: var(--text-lg);
-    font-weight: var(--weight-bold);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-semibold);
     color: var(--color-text-primary);
     letter-spacing: var(--tracking-tight);
 }
@@ -218,7 +218,7 @@
     font-weight: var(--weight-medium);
 }
 
-/* Premium Event List */
+/* Event List */
 .eventList {
     display: flex;
     flex-direction: column;
@@ -228,7 +228,7 @@
 @media (min-width: 768px) {
     .eventList {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
         gap: var(--space-6);
     }
 }
@@ -236,39 +236,25 @@
 @media (min-width: 1200px) {
     .eventList {
         grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-8);
     }
 }
 
+@media (min-width: 1600px) {
+    .eventList {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Event Cards (Uses Global .card) */
 .eventCard {
     display: flex;
     gap: var(--space-4);
-    padding: var(--space-4);
-    background: var(--color-bg-tertiary);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
     text-decoration: none;
     transition: all var(--transition-base);
-    position: relative;
-    overflow: hidden;
 }
 
-.eventCard::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
-}
-
-.eventCard:hover {
-    border-color: var(--color-border-hover);
-    background: var(--color-bg-card);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-}
-
+/* Event Image */
 .eventImageContainer {
     position: relative;
     width: 110px;
@@ -279,9 +265,8 @@
 .eventImage {
     width: 100%;
     height: 100%;
-    background: linear-gradient(145deg, var(--color-bg-card) 0%, var(--color-bg-elevated) 100%);
+    background: var(--color-bg-secondary);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
 }
 
 .eventBadge {
@@ -290,15 +275,15 @@
     left: var(--space-2);
     padding: var(--space-1) var(--space-3);
     font-size: var(--text-2xs);
-    font-weight: var(--weight-bold);
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    font-weight: var(--weight-semibold);
+    background: var(--color-primary);
     color: var(--color-text-inverse);
     border-radius: var(--radius-full);
     text-transform: uppercase;
     letter-spacing: var(--tracking-wider);
-    box-shadow: 0 2px 8px rgba(245, 196, 81, 0.3);
 }
 
+/* Event Content */
 .eventContent {
     flex: 1;
     min-width: 0;
@@ -315,14 +300,14 @@
 
 .eventCommunity {
     font-size: var(--text-xs);
-    color: var(--color-primary);
+    color: var(--color-primary-dark);
     font-weight: var(--weight-semibold);
 }
 
 .eventFormat {
     padding: var(--space-1) var(--space-3);
     font-size: var(--text-2xs);
-    font-weight: var(--weight-bold);
+    font-weight: var(--weight-semibold);
     border-radius: var(--radius-full);
     text-transform: uppercase;
     letter-spacing: var(--tracking-wide);
@@ -377,7 +362,7 @@
 .eventLocation svg {
     width: 14px;
     height: 14px;
-    color: var(--color-text-muted);
+    color: var(--color-text-tertiary);
 }
 
 .eventFooter {
@@ -396,7 +381,7 @@
     padding: var(--space-1) var(--space-3);
     font-size: var(--text-2xs);
     font-weight: var(--weight-medium);
-    background: var(--color-bg-card);
+    background: var(--color-bg-secondary);
     border: 1px solid var(--color-border-subtle);
     border-radius: var(--radius-full);
     color: var(--color-text-tertiary);
@@ -405,7 +390,7 @@
 .eventPrice {
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);
-    color: var(--color-primary);
+    color: var(--color-primary-dark);
 }
 
 .eventFooterRight {
@@ -421,7 +406,6 @@
     font-weight: var(--weight-medium);
 }
 
-/* Animation */
 @keyframes fadeIn {
     from {
         opacity: 0;

@@ -1,4 +1,4 @@
-/* Header Component - Premium Styling */
+/* Header — Clean Website Style */
 
 .header {
     display: flex;
@@ -6,35 +6,16 @@
     justify-content: space-between;
     padding: var(--space-4) 0;
     margin-bottom: var(--space-4);
-    min-height: 60px;
-    position: relative;
 }
 
-.header.transparent {
+.transparent {
     background: transparent;
-}
-
-/* Subtle bottom border gradient */
-.header::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--color-border), transparent);
-    opacity: 0;
-    transition: opacity var(--transition-base);
-}
-
-.header.withBorder::after {
-    opacity: 1;
 }
 
 .left {
     display: flex;
     align-items: center;
-    gap: var(--space-4);
+    gap: var(--space-3);
 }
 
 .right {
@@ -47,108 +28,46 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
-    color: var(--color-text-secondary);
-    background: transparent;
-    border: none;
+    width: 36px;
+    height: 36px;
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-full);
     cursor: pointer;
+    color: var(--color-text-secondary);
     transition: all var(--transition-fast);
-    margin-left: -8px;
 }
 
 .backButton:hover {
     color: var(--color-text-primary);
-    background: var(--color-bg-input);
-}
-
-.backButton:active {
-    transform: scale(0.95);
+    border-color: var(--color-border-hover);
+    background: var(--color-bg-hover);
 }
 
 .backButton svg {
-    width: 24px;
-    height: 24px;
-    stroke-width: 2.25;
+    width: 18px;
+    height: 18px;
 }
 
 .title {
     font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: var(--weight-bold);
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-semibold);
     color: var(--color-text-primary);
-    letter-spacing: var(--tracking-tight);
+    letter-spacing: var(--tracking-tighter);
 }
 
 .stepIndicator {
     font-size: var(--text-xs);
-    font-weight: var(--weight-bold);
+    font-weight: var(--weight-semibold);
     color: var(--color-primary);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-wider);
-    padding: var(--space-1) var(--space-3);
-    background: var(--color-primary-light);
-    border-radius: var(--radius-full);
+    letter-spacing: var(--tracking-wide);
 }
 
-/* Logo Header - Premium */
+/* Logo Header */
 .logoHeader {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    padding: var(--space-5) 0;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-}
-
-.logoIcon {
-    width: 44px;
-    height: 44px;
-    color: var(--color-primary);
-    filter: drop-shadow(0 2px 8px rgba(245, 196, 81, 0.25));
-}
-
-.logoText {
-    font-family: var(--font-display);
-    font-size: var(--text-2xl);
-    font-weight: var(--weight-bold);
-    color: var(--color-text-primary);
-    letter-spacing: var(--tracking-tight);
-    background: linear-gradient(135deg, var(--color-text-primary) 0%, var(--color-primary) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-/* Action button styles for header */
-.actionButton {
-    display: flex;
-    align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
-    background: var(--color-bg-tertiary);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-full);
-    color: var(--color-text-secondary);
-    cursor: pointer;
-    transition: all var(--transition-base);
-}
-
-.actionButton:hover {
-    background: var(--color-bg-card);
-    border-color: var(--color-border-hover);
-    color: var(--color-text-primary);
-    transform: translateY(-1px);
-}
-
-.actionButton svg {
-    width: 20px;
-    height: 20px;
-    stroke-width: 2;
+    padding: var(--space-6) 0;
 }

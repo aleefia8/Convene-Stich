@@ -15,7 +15,6 @@ const hubCards = [
         description: 'Create and manage your events',
         icon: '🎪',
         href: '/organizer',
-        gradient: 'linear-gradient(135deg, #F5C451 0%, #D4A13B 100%)',
     },
     {
         id: 'sponsor',
@@ -23,9 +22,9 @@ const hubCards = [
         description: 'Connect with communities',
         icon: '💼',
         href: '/sponsor',
-        gradient: 'linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%)',
     },
 ];
+
 
 const settingsSections = [
     {
@@ -87,9 +86,9 @@ export default function SettingsPage() {
                         <Link
                             key={hub.id}
                             href={hub.href}
-                            className={styles.hubCard}
-                            style={{ background: hub.gradient }}
+                            className={`${styles.hubCard} ${hub.id === 'organizer' ? styles.organizerCard : styles.sponsorCard}`}
                         >
+                            <div className={styles.hubShine} />
                             <span className={styles.hubIcon}>{hub.icon}</span>
                             <div className={styles.hubInfo}>
                                 <span className={styles.hubTitle}>{hub.title}</span>
@@ -102,6 +101,7 @@ export default function SettingsPage() {
                     ))}
                 </div>
             </section>
+
 
             {settingsSections.map((section) => (
                 <section key={section.title} className={styles.section}>

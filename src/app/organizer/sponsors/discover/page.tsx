@@ -72,7 +72,7 @@ export default function SponsorDiscoveryPage() {
     });
 
     return (
-        <div className={styles.screen}>
+        <div className={`${styles.screen} container-lg`}>
             <header className={styles.header}>
                 <Link href="/organizer/sponsors" className={styles.backLink}>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: 16 }}>
@@ -100,8 +100,9 @@ export default function SponsorDiscoveryPage() {
                     {categories.map(category => (
                         <div
                             key={category}
-                            className={`${styles.categoryChip} ${selectedCategory === category ? styles.active : ''}`}
+                            className={`${styles.categoryChip} ${selectedCategory === category ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm'}`}
                             onClick={() => setSelectedCategory(category)}
+                            style={{ borderRadius: 'var(--radius-full)', whiteSpace: 'nowrap', height: 'auto', padding: 'var(--space-2) var(--space-5)' }}
                         >
                             {category}
                         </div>
@@ -117,7 +118,7 @@ export default function SponsorDiscoveryPage() {
                         <h2 className={styles.premiumTitle}>Boost Your Sponsor Match</h2>
                         <p className={styles.premiumDesc}>Get your event featured at the top of sponsor searches. Only 3% fee on successful deals.</p>
                     </div>
-                    <button className={styles.boostBtn}>Activate Boost</button>
+                    <button className="btn btn-primary btn-sm">Activate Boost</button>
                 </div>
             </div>
 
@@ -128,7 +129,7 @@ export default function SponsorDiscoveryPage() {
                 <div className={styles.marketplaceGrid}>
                     {filteredSponsors.length > 0 ? (
                         filteredSponsors.map((sponsor) => (
-                            <div key={sponsor.id} className={styles.sponsorCard}>
+                            <div key={sponsor.id} className={`${styles.sponsorCard} card`}>
                                 <div className={styles.cardHeader}>
                                     <div className={styles.logoContainer}>
                                         {sponsor.logo}
@@ -147,7 +148,7 @@ export default function SponsorDiscoveryPage() {
                                         <span className={styles.budgetLabel}>Avg. Budget</span>
                                         <span className={styles.budgetValue}>{sponsor.range}</span>
                                     </div>
-                                    <Link href={`/organizer/sponsors/pitch/${sponsor.id}`} className={styles.btnConnect}>
+                                    <Link href={`/organizer/sponsors/pitch/${sponsor.id}`} className="btn btn-primary btn-sm">
                                         Pitch Event
                                     </Link>
                                 </div>

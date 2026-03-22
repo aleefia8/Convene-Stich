@@ -1,15 +1,26 @@
+/* Networking Page — Apple-Inspired */
+
 .screen {
     min-height: 100vh;
-    padding: var(--space-lg);
-    padding-bottom: 100px;
+    padding: var(--space-6);
+    padding-bottom: var(--space-16);
     background: var(--color-bg-primary);
+    animation: fadeIn 0.4s var(--ease-apple);
+}
+
+@media (min-width: 768px) {
+    .screen {
+        padding: var(--space-10) var(--space-8);
+        max-width: 1200px;
+        margin: 0 auto;
+    }
 }
 
 /* Stats */
 .stats {
     display: flex;
-    gap: var(--space-md);
-    margin-bottom: var(--space-xl);
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
 }
 
 .statCard {
@@ -17,43 +28,52 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: var(--space-md);
-    background: var(--color-bg-tertiary);
+    padding: var(--space-5);
+    background: var(--color-bg-card);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
+    transition: all var(--transition-base);
+}
+
+.statCard:hover {
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-sm);
 }
 
 .statValue {
-    font-size: var(--text-xl);
-    font-weight: 700;
-    color: var(--color-primary);
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-primary);
 }
 
 .statLabel {
     font-size: var(--text-xs);
     color: var(--color-text-tertiary);
+    font-weight: var(--weight-medium);
+    margin-top: var(--space-1);
 }
 
 /* Tabs */
 .tabs {
     display: flex;
-    gap: var(--space-sm);
-    margin-bottom: var(--space-lg);
+    gap: var(--space-1);
+    margin-bottom: var(--space-6);
     border-bottom: 1px solid var(--color-border);
 }
 
 .tab {
     display: flex;
     align-items: center;
-    gap: var(--space-xs);
-    padding: var(--space-md);
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
     font-size: var(--text-sm);
-    font-weight: 500;
+    font-weight: var(--weight-medium);
     background: transparent;
     border: none;
     color: var(--color-text-tertiary);
     cursor: pointer;
-    transition: all var(--transition-base);
+    transition: all var(--transition-fast);
     position: relative;
 }
 
@@ -62,7 +82,8 @@
 }
 
 .tabActive {
-    color: var(--color-primary);
+    color: var(--color-text-primary);
+    font-weight: var(--weight-semibold);
 }
 
 .tabActive::after {
@@ -72,15 +93,16 @@
     left: 0;
     right: 0;
     height: 2px;
-    background: var(--color-primary);
+    background: var(--color-text-primary);
+    border-radius: 1px;
 }
 
 .badge {
     padding: 2px 8px;
-    font-size: 10px;
-    font-weight: 700;
-    background: var(--color-primary);
-    color: #000;
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-semibold);
+    background: var(--color-accent-red);
+    color: var(--color-text-inverse);
     border-radius: var(--radius-full);
 }
 
@@ -88,32 +110,47 @@
 .connectionsList {
     display: flex;
     flex-direction: column;
-    gap: var(--space-md);
+    gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+    .connectionsList {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+        gap: var(--space-4);
+    }
 }
 
 .connectionCard,
 .pendingCard {
     display: flex;
     align-items: flex-start;
-    gap: var(--space-md);
-    padding: var(--space-lg);
-    background: var(--color-bg-tertiary);
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: var(--color-bg-card);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
+    transition: all var(--transition-base);
+}
+
+.connectionCard:hover,
+.pendingCard:hover {
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-sm);
 }
 
 .avatar {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     flex-shrink: 0;
     border-radius: var(--radius-full);
-    background: linear-gradient(135deg, var(--color-primary) 0%, #E5B441 100%);
+    background: var(--color-primary-light);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 700;
-    color: #000;
-    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+    color: var(--color-primary-dark);
+    font-size: var(--text-base);
 }
 
 .connectionInfo {
@@ -123,15 +160,15 @@
 
 .connectionName {
     font-size: var(--text-base);
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
     color: var(--color-text-primary);
-    margin-bottom: var(--space-xs);
+    margin-bottom: var(--space-1);
 }
 
 .connectionRole {
     font-size: var(--text-sm);
     color: var(--color-text-secondary);
-    margin-bottom: var(--space-xs);
+    margin-bottom: var(--space-1);
 }
 
 .connectionMeta {
@@ -141,41 +178,41 @@
 
 .connectionReason {
     font-size: var(--text-xs);
-    color: var(--color-primary);
+    color: var(--color-accent-blue);
     font-style: italic;
 }
 
 .messageButton {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--color-bg-card);
+    background: var(--color-bg-secondary);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-full);
     color: var(--color-text-secondary);
     cursor: pointer;
-    transition: all var(--transition-base);
+    transition: all var(--transition-fast);
 }
 
 .messageButton:hover {
-    background: var(--color-bg-elevated);
-    color: var(--color-primary);
+    background: var(--color-bg-hover);
+    color: var(--color-text-primary);
 }
 
 .messageButton svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
 }
 
 .connectButton {
-    padding: var(--space-sm) var(--space-md);
+    padding: var(--space-2) var(--space-4);
     font-size: var(--text-sm);
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
     background: var(--color-primary);
-    color: #000;
+    color: var(--color-text-inverse);
     border: none;
     border-radius: var(--radius-full);
     cursor: pointer;
@@ -185,6 +222,7 @@
 
 .connectButton:hover {
     background: var(--color-primary-hover);
+    transform: translateY(-1px);
 }
 
 /* Pending */
@@ -196,32 +234,32 @@
     font-size: var(--text-sm);
     color: var(--color-text-secondary);
     font-style: italic;
-    margin-top: var(--space-sm);
-    line-height: 1.4;
+    margin-top: var(--space-2);
+    line-height: var(--leading-relaxed);
 }
 
 .requestActions {
     display: flex;
-    gap: var(--space-sm);
+    gap: var(--space-2);
     width: 100%;
-    margin-top: var(--space-md);
+    margin-top: var(--space-3);
     padding-left: 60px;
 }
 
 .acceptButton,
 .declineButton {
     flex: 1;
-    padding: var(--space-sm) var(--space-md);
+    padding: var(--space-2) var(--space-4);
     font-size: var(--text-sm);
-    font-weight: 600;
-    border-radius: var(--radius-md);
+    font-weight: var(--weight-semibold);
+    border-radius: var(--radius-full);
     cursor: pointer;
-    transition: all var(--transition-base);
+    transition: all var(--transition-fast);
 }
 
 .acceptButton {
     background: var(--color-primary);
-    color: #000;
+    color: var(--color-text-inverse);
     border: none;
 }
 
@@ -236,5 +274,15 @@
 }
 
 .declineButton:hover {
-    background: var(--color-bg-card);
+    background: var(--color-bg-secondary);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }

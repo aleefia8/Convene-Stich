@@ -29,26 +29,41 @@ export async function updateSession(request: NextRequest) {
         }
     );
 
-    // Refresh the session if expired
+    // 1. Refresh the session if expired
     const {
         data: { user },
+        error
     } = await supabase.auth.getUser();
 
-    // Define protected routes
+    const path = request.nextUrl.pathname;
+
+    // 2. Define protected routes
     const protectedRoutes = ['/feed', '/explore', '/communities', '/tickets', '/profile', '/networking', '/organizer', '/sponsor', '/settings'];
     const isProtectedRoute = protectedRoutes.some(route =>
-        request.nextUrl.pathname.startsWith(route)
+        path === route || path.startsWith(route + '/')
     );
+
+    // 3. Debug logging for development (helps catch loops)
+    if (process.env.NODE_ENV === 'development') {
+        const timestamp = new Date().toISOString();
+        console.log(`[Middleware] ${timestamp} | Path: ${path} | User: ${!!user}`);
+    }
+
+    // 4. Redirect Logic (Harden against loops)
 
     // Redirect to auth if accessing protected route without session
     if (isProtectedRoute && !user) {
+        if (path === '/auth') return supabaseResponse; // Already headed to auth
+
         const url = request.nextUrl.clone();
         url.pathname = '/auth';
+        // Preserve the original destination for redirect after login
+        url.searchParams.set('next', path);
         return NextResponse.redirect(url);
     }
 
     // Redirect to feed if accessing auth page with active session
-    if (request.nextUrl.pathname.startsWith('/auth') && user) {
+    if (path.startsWith('/auth') && user) {
         const url = request.nextUrl.clone();
         url.pathname = '/feed';
         return NextResponse.redirect(url);

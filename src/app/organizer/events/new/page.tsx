@@ -115,14 +115,19 @@ export default function CreateEventPage() {
     };
 
     return (
-        <div className={styles.screen}>
+        <div className={`${styles.screen} container-sm`}>
             <header className={styles.header}>
-                <Link href="/organizer" className={styles.backButton}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M19 12H5M12 19l-7-7 7-7" />
-                    </svg>
-                </Link>
-                <h1 className={styles.title}>Create Event</h1>
+                <div className={styles.headerLeft}>
+                    <Link href="/organizer" className={styles.backButton}>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7" />
+                        </svg>
+                    </Link>
+                    <div className={styles.headerText}>
+                        <div className={styles.hubBadge}>ORGANIZER HUB</div>
+                        <h1 className={styles.title}>Create Event</h1>
+                    </div>
+                </div>
                 <div className={styles.stepIndicator}>
                     Step {currentStep} of 4
                 </div>

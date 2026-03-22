@@ -141,7 +141,7 @@ export default function FeedPage() {
     const greeting = getGreeting();
 
     return (
-        <div className={styles.screen}>
+        <div className={`${styles.screen} container-md`}>
             <header className={styles.header}>
                 <div className={styles.greeting}>
                     <div className={styles.avatar}>
@@ -153,8 +153,8 @@ export default function FeedPage() {
                         <h1 className={styles.userName}>{isLoading ? '...' : `${userName} 👋`}</h1>
                     </div>
                 </div>
-                <button className={styles.notificationButton}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <button className="btn btn-secondary btn-icon" style={{ borderRadius: 'var(--radius-full)' }}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: '20px', height: '20px' }}>
                         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
                         <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                     </svg>
@@ -171,7 +171,7 @@ export default function FeedPage() {
                         <span className={styles.heroTag}>FEATURED EVENT</span>
                         <h2 className={styles.heroTitle}>AfroTech Conference 2024</h2>
                         <p className={styles.heroText}>Join 20k+ Black innovators in Houston this year.</p>
-                        <Link href="/events/2" className={styles.heroButton}>
+                        <Link href="/events/2" className="btn btn-primary" style={{ backgroundColor: 'rgba(255,255,255,0.2)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.3)', color: 'white' }}>
                             Learn More
                         </Link>
                     </div>
@@ -186,7 +186,7 @@ export default function FeedPage() {
                 </div>
                 <div className={styles.horizontalScroll}>
                     {nearYouEvents.map((event) => (
-                        <Link href={`/events/${event.id}`} key={event.id} className={styles.eventCard}>
+                        <Link href={`/events/${event.id}`} key={event.id} className={`${styles.eventCard} card`} style={{ padding: '0', overflow: 'hidden' }}>
                             <div
                                 className={styles.eventImage}
                                 style={{ backgroundImage: `url(${event.image})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
@@ -205,75 +205,81 @@ export default function FeedPage() {
                 </div>
             </section>
 
-            {/* For You Section */}
-            <section className={styles.section}>
-                <div className={styles.sectionHeader}>
-                    <h2 className={styles.sectionTitle}>For You</h2>
-                </div>
-                <div className={styles.forYouCards}>
-                    {forYouEvents.map((item) => (
-                        <Link href={`/events/${item.id}`} key={item.id} className={styles.forYouCard}>
-                            <div className={styles.forYouIcon}>{item.icon}</div>
-                            <div className={styles.forYouContent}>
-                                <span className={styles.forYouCategory}>{item.category}</span>
-                                <h3 className={styles.forYouTitle}>{item.title}</h3>
-                                <p className={styles.forYouSubtitle}>{item.subtitle}</p>
-                            </div>
-                            {item.isNew && <span className={styles.newBadge}>NEW</span>}
-                        </Link>
-                    ))}
-                </div>
-            </section>
-
-            {/* Community Pulse */}
-            <section className={styles.section}>
-                <div className={styles.sectionHeader}>
-                    <h2 className={styles.sectionTitle}>Community Pulse</h2>
-                </div>
-                {communityPulse.map((community) => (
-                    <div key={community.id} className={styles.pulseCard}>
-                        <div className={styles.pulseHeader}>
-                            <div className={styles.communityAvatar}>{community.avatar}</div>
-                            <div>
-                                <h3 className={styles.communityName}>{community.community}</h3>
-                                <span className={styles.memberCount}>{community.memberCount} members</span>
-                            </div>
+            <div className={styles.feedGrid}>
+                <div className={styles.mainFeed}>
+                    {/* For You Section */}
+                    <section className={styles.section}>
+                        <div className={styles.sectionHeader}>
+                            <h2 className={styles.sectionTitle}>For You</h2>
                         </div>
-                        {community.updates.map((update, idx) => (
-                            <div key={idx} className={styles.pulseUpdate}>
-                                <span className={styles.updateAuthor}>{update.author}</span>
-                                <p className={styles.updateText}>{update.text}</p>
+                        <div className={styles.forYouCards}>
+                            {forYouEvents.map((item) => (
+                                <Link href={`/events/${item.id}`} key={item.id} className={`${styles.forYouCard} card`}>
+                                    <div className={styles.forYouIcon}>{item.icon}</div>
+                                    <div className={styles.forYouContent}>
+                                        <span className={styles.forYouCategory}>{item.category}</span>
+                                        <h2 className={styles.forYouTitle}>{item.title}</h2>
+                                        <p className={styles.forYouSubtitle}>{item.subtitle}</p>
+                                    </div>
+                                    {item.isNew && <span className={styles.newBadge}>NEW</span>}
+                                </Link>
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* Community Pulse */}
+                    <section className={styles.section}>
+                        <div className={styles.sectionHeader}>
+                            <h2 className={styles.sectionTitle}>Community Pulse</h2>
+                        </div>
+                        {communityPulse.map((community) => (
+                            <div key={community.id} className={`${styles.pulseCard} card`}>
+                                <div className={styles.pulseHeader}>
+                                    <div className={styles.communityAvatar}>{community.avatar}</div>
+                                    <div>
+                                        <h3 className={styles.communityName}>{community.community}</h3>
+                                        <span className={styles.memberCount}>{community.memberCount} members</span>
+                                    </div>
+                                </div>
+                                {community.updates.map((update, idx) => (
+                                    <div key={idx} className={styles.pulseUpdate}>
+                                        <span className={styles.updateAuthor}>{update.author}</span>
+                                        <p className={styles.updateText}>{update.text}</p>
+                                    </div>
+                                ))}
                             </div>
                         ))}
-                    </div>
-                ))}
-            </section>
+                    </section>
+                </div>
 
-            {/* Based on Your Interests */}
-            <section className={styles.section}>
-                <div className={styles.sectionHeader}>
-                    <h2 className={styles.sectionTitle}>Based on Your Interests</h2>
-                </div>
-                <div className={styles.interestCards}>
-                    {interestEvents.map((event) => (
-                        <Link href={`/events/${event.id}`} key={event.id} className={styles.interestCard}>
-                            <div
-                                className={styles.interestImage}
-                                style={{ backgroundImage: `url(${event.image})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
-                            ></div>
-                            <div className={styles.interestContent}>
-                                <h3 className={styles.interestTitle}>{event.title}</h3>
-                                <p className={styles.interestHost}>{event.host}</p>
-                                <div className={styles.interestTags}>
-                                    {event.tags.map((tag) => (
-                                        <span key={tag} className={styles.interestTag}>{tag}</span>
-                                    ))}
-                                </div>
-                            </div>
-                        </Link>
-                    ))}
-                </div>
-            </section>
+                <aside className={styles.sidebarFeed}>
+                    {/* Based on Your Interests */}
+                    <section className={styles.section}>
+                        <div className={styles.sectionHeader}>
+                            <h2 className={styles.sectionTitle}>Interests</h2>
+                        </div>
+                        <div className={styles.interestCards}>
+                            {interestEvents.map((event) => (
+                                <Link href={`/events/${event.id}`} key={event.id} className={`${styles.interestCard} card`}>
+                                    <div
+                                        className={styles.interestImage}
+                                        style={{ backgroundImage: `url(${event.image})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
+                                    ></div>
+                                    <div className={styles.interestContent}>
+                                        <h3 className={styles.interestTitle}>{event.title}</h3>
+                                        <p className={styles.interestHost}>{event.host}</p>
+                                        <div className={styles.interestTags}>
+                                            {event.tags.map((tag) => (
+                                                <span key={tag} className={styles.interestTag}>{tag}</span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
+                    </section>
+                </aside>
+            </div>
 
             <BottomNav variant="attendee" />
         </div>

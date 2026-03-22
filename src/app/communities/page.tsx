@@ -17,15 +17,15 @@ export default function CommunitiesPage() {
     const suggestedCommunities = communities.slice(0, 2);
 
     return (
-        <div className={styles.screen}>
+        <div className={`${styles.screen} container-md`}>
             <header className={styles.header}>
                 <div className={styles.headerTop}>
                     <div>
                         <h1 className={styles.title}>Discover Communities</h1>
                         <p className={styles.subtitle}>Based on your interest in Cloud & DevOps</p>
                     </div>
-                    <Link href="/communities/create" className={styles.createButton}>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <Link href="/communities/create" className="btn btn-primary" style={{ padding: 'var(--space-2)', width: '40px', height: '40px' }}>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: '20px', height: '20px' }}>
                             <path d="M12 5v14M5 12h14" />
                         </svg>
                     </Link>
@@ -74,7 +74,7 @@ export default function CommunitiesPage() {
                                     </div>
                                 </div>
                                 <button
-                                    className={`${styles.followButton} ${isFollowing(community.id) ? styles.following : ''}`}
+                                    className={`btn ${isFollowing(community.id) ? 'btn-secondary' : 'btn-primary'} ${styles.followButton}`}
                                     onClick={(e) => handleFollowClick(community.id, e)}
                                 >
                                     {isFollowing(community.id) ? 'Following' : 'Follow'}
@@ -105,7 +105,7 @@ export default function CommunitiesPage() {
 
                 <div className={styles.communityList}>
                     {communities.map((community) => (
-                        <Link href={`/communities/${community.slug}`} key={community.id} className={styles.communityCard}>
+                        <Link href={`/communities/${community.slug}`} key={community.id} className={`${styles.communityCard} card`}>
                             {community.image && (
                                 <div
                                     className={styles.communityBanner}
@@ -125,7 +125,7 @@ export default function CommunitiesPage() {
                                     </div>
                                 </div>
                                 <button
-                                    className={`${styles.followButton} ${isFollowing(community.id) ? styles.following : ''}`}
+                                    className={`btn ${isFollowing(community.id) ? 'btn-secondary' : 'btn-primary'} ${styles.followButton}`}
                                     onClick={(e) => handleFollowClick(community.id, e)}
                                 >
                                     {isFollowing(community.id) ? 'Following' : 'Follow'}

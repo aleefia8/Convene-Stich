@@ -1,27 +1,38 @@
+/* Checkout Page — Apple-Inspired */
+
 .screen {
     min-height: 100vh;
-    padding: var(--space-lg);
-    padding-bottom: 180px;
+    padding: var(--space-6);
+    padding-bottom: 200px;
     background: var(--color-bg-primary);
+    animation: fadeIn 0.4s var(--ease-apple);
+}
+
+@media (min-width: 768px) {
+    .screen {
+        padding: var(--space-10) var(--space-8);
+        max-width: 800px;
+        margin: 0 auto;
+    }
 }
 
 /* Event Summary */
 .eventSummary {
     display: flex;
-    gap: var(--space-md);
-    padding: var(--space-lg);
-    background: var(--color-bg-tertiary);
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: var(--color-bg-card);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    margin-bottom: var(--space-xl);
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--space-8);
 }
 
 .eventImage {
     width: 80px;
     height: 80px;
     flex-shrink: 0;
-    background: linear-gradient(135deg, var(--color-accent-purple) 0%, var(--color-accent-blue) 100%);
-    border-radius: var(--radius-md);
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-lg);
 }
 
 .eventInfo {
@@ -29,16 +40,17 @@
 }
 
 .eventTitle {
+    font-family: var(--font-display);
     font-size: var(--text-base);
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
     color: var(--color-text-primary);
-    margin-bottom: var(--space-xs);
+    margin-bottom: var(--space-1);
 }
 
 .eventMeta {
     font-size: var(--text-sm);
     color: var(--color-text-secondary);
-    margin-bottom: var(--space-xs);
+    margin-bottom: var(--space-1);
 }
 
 .eventLocation {
@@ -48,55 +60,57 @@
 
 /* Section */
 .section {
-    margin-bottom: var(--space-xl);
+    margin-bottom: var(--space-8);
 }
 
 .sectionTitle {
-    font-size: var(--text-base);
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
     color: var(--color-text-primary);
-    margin-bottom: var(--space-md);
+    margin-bottom: var(--space-4);
 }
 
 /* Sponsored Card */
 .sponsoredCard {
-    padding: var(--space-lg);
-    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(229, 180, 65, 0.05) 100%);
-    border: 1px solid var(--color-primary-muted);
-    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    background: var(--color-primary-light);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
 }
 
 .sponsoredBadge {
     display: inline-block;
-    padding: var(--space-xs) var(--space-sm);
-    font-size: 10px;
-    font-weight: 700;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-semibold);
     background: var(--color-primary);
-    color: #000;
-    border-radius: var(--radius-sm);
+    color: var(--color-text-inverse);
+    border-radius: var(--radius-full);
     text-transform: uppercase;
-    letter-spacing: 0.3px;
-    margin-bottom: var(--space-sm);
+    letter-spacing: var(--tracking-wider);
+    margin-bottom: var(--space-3);
 }
 
 .sponsoredTitle {
+    font-family: var(--font-display);
     font-size: var(--text-lg);
-    font-weight: 700;
+    font-weight: var(--weight-semibold);
     color: var(--color-text-primary);
-    margin-bottom: var(--space-xs);
+    margin-bottom: var(--space-1);
 }
 
 .sponsoredDescription {
     font-size: var(--text-sm);
     color: var(--color-text-secondary);
-    line-height: 1.5;
-    margin-bottom: var(--space-md);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-4);
 }
 
 .sponsoredFooter {
     display: flex;
     justify-content: space-between;
-    margin-bottom: var(--space-md);
+    margin-bottom: var(--space-4);
 }
 
 .sponsoredBy {
@@ -106,50 +120,51 @@
 
 .sponsoredRemaining {
     font-size: var(--text-sm);
-    color: var(--color-primary);
-    font-weight: 600;
+    color: var(--color-primary-dark);
+    font-weight: var(--weight-semibold);
 }
 
 .applyButton {
     width: 100%;
-    padding: var(--space-sm) var(--space-md);
+    padding: var(--space-3);
+    font-family: var(--font-primary);
     font-size: var(--text-sm);
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
     background: transparent;
-    color: var(--color-primary);
+    color: var(--color-primary-dark);
     border: 1px solid var(--color-primary);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-full);
     cursor: pointer;
     transition: all var(--transition-base);
 }
 
 .applyButton:hover {
     background: var(--color-primary);
-    color: #000;
+    color: var(--color-text-inverse);
 }
 
 /* Tier List */
 .tierList {
     display: flex;
     flex-direction: column;
-    gap: var(--space-sm);
+    gap: var(--space-3);
 }
 
 .tierCard {
     display: flex;
     align-items: center;
-    gap: var(--space-md);
-    padding: var(--space-lg);
-    background: var(--color-bg-tertiary);
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: var(--color-bg-card);
     border: 2px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     cursor: pointer;
     text-align: left;
     transition: all var(--transition-base);
 }
 
 .tierCard:hover {
-    border-color: var(--color-primary-muted);
+    border-color: var(--color-border-hover);
 }
 
 .tierSelected {
@@ -158,11 +173,12 @@
 }
 
 .tierSpecial {
-    background: linear-gradient(135deg, rgba(99, 185, 80, 0.1) 0%, rgba(99, 185, 80, 0.05) 100%);
+    background: var(--color-success-bg);
 }
 
 .tierSpecial.tierSelected {
-    background: linear-gradient(135deg, rgba(99, 185, 80, 0.2) 0%, rgba(99, 185, 80, 0.1) 100%);
+    background: var(--color-success-bg);
+    border-color: var(--color-success);
 }
 
 .tierInfo {
@@ -171,10 +187,11 @@
 
 .tierName {
     display: block;
+    font-family: var(--font-display);
     font-size: var(--text-base);
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
     color: var(--color-text-primary);
-    margin-bottom: var(--space-xs);
+    margin-bottom: var(--space-1);
 }
 
 .tierDescription {
@@ -184,9 +201,10 @@
 }
 
 .tierPrice {
+    font-family: var(--font-display);
     font-size: var(--text-lg);
-    font-weight: 700;
-    color: var(--color-primary);
+    font-weight: var(--weight-bold);
+    color: var(--color-primary-dark);
 }
 
 .tierCheck {
@@ -205,11 +223,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-lg);
-    padding: var(--space-md);
-    background: var(--color-bg-tertiary);
+    gap: var(--space-6);
+    padding: var(--space-4);
+    background: var(--color-bg-card);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
 }
 
 .quantityButton {
@@ -218,21 +236,21 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--color-bg-card);
+    background: var(--color-bg-secondary);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-full);
     color: var(--color-text-primary);
     cursor: pointer;
-    transition: all var(--transition-base);
+    transition: all var(--transition-fast);
 }
 
 .quantityButton:hover:not(:disabled) {
-    background: var(--color-bg-elevated);
-    border-color: var(--color-primary);
+    background: var(--color-bg-hover);
+    border-color: var(--color-border-hover);
 }
 
 .quantityButton:disabled {
-    opacity: 0.5;
+    opacity: 0.4;
     cursor: not-allowed;
 }
 
@@ -242,8 +260,9 @@
 }
 
 .quantityValue {
+    font-family: var(--font-display);
     font-size: var(--text-2xl);
-    font-weight: 700;
+    font-weight: var(--weight-semibold);
     color: var(--color-text-primary);
     min-width: 40px;
     text-align: center;
@@ -251,10 +270,10 @@
 
 /* Order Summary */
 .orderSummary {
-    padding: var(--space-lg);
-    background: var(--color-bg-tertiary);
+    padding: var(--space-5);
+    background: var(--color-bg-card);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
 }
 
 .summaryRow {
@@ -263,7 +282,7 @@
     align-items: center;
     font-size: var(--text-sm);
     color: var(--color-text-secondary);
-    padding: var(--space-sm) 0;
+    padding: var(--space-2) 0;
 }
 
 .feeInfo {
@@ -274,15 +293,14 @@
 .feeDetail {
     font-size: var(--text-xs);
     color: var(--color-text-tertiary);
-    font-weight: 400;
 }
 
 .summaryTotal {
     border-top: 1px solid var(--color-border);
-    margin-top: var(--space-sm);
-    padding-top: var(--space-md);
+    margin-top: var(--space-2);
+    padding-top: var(--space-4);
     font-size: var(--text-lg);
-    font-weight: 700;
+    font-weight: var(--weight-bold);
     color: var(--color-text-primary);
 }
 
@@ -294,10 +312,10 @@
     transform: translateX(-50%);
     width: 100%;
     max-width: 100%;
-    padding: var(--space-lg);
+    padding: var(--space-5);
     background: var(--color-bg-primary);
     border-top: 1px solid var(--color-border);
-    z-index: var(--z-sticky);
+    z-index: 100;
 }
 
 @media (min-width: 768px) {
@@ -313,29 +331,31 @@
 .checkoutButton {
     display: block;
     width: 100%;
-    padding: var(--space-md);
+    padding: var(--space-4);
+    font-family: var(--font-primary);
     font-size: var(--text-base);
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
     background: var(--color-primary);
-    color: #000;
+    color: var(--color-text-inverse);
     border: none;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-full);
     text-align: center;
     text-decoration: none;
     cursor: pointer;
     transition: all var(--transition-base);
-    margin-bottom: var(--space-sm);
+    margin-bottom: var(--space-3);
 }
 
 .checkoutButton:hover {
     background: var(--color-primary-hover);
+    transform: translateY(-1px);
 }
 
 .secureNote {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-xs);
+    gap: var(--space-2);
     font-size: var(--text-xs);
     color: var(--color-text-tertiary);
 }
@@ -343,4 +363,14 @@
 .secureNote svg {
     width: 14px;
     height: 14px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }

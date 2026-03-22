@@ -33,9 +33,14 @@ export default function AdminDashboardLayout({
     const navItems = [
         { label: 'Overview', href: '/admin/dashboard', icon: '📊' },
         { label: 'Users', href: '/admin/dashboard/users', icon: '👥' },
+        { label: 'Communities', href: '/admin/dashboard/communities', icon: '🏘️' },
         { label: 'Events', href: '/admin/dashboard/events', icon: '📅' },
-        { label: 'Sponsors', href: '/admin/dashboard/sponsors', icon: '💰' },
+        { label: 'Sponsors', href: '/admin/dashboard/sponsors', icon: '🤝' },
+        { label: 'Payments', href: '/admin/dashboard/payments', icon: '💰' },
         { label: 'Analytics', href: '/admin/dashboard/analytics', icon: '📈' },
+        { label: 'Notifications', href: '/admin/dashboard/notifications', icon: '🔔' },
+        { label: 'Settings', href: '/admin/dashboard/settings', icon: '⚙️' },
+        { label: 'Support', href: '/admin/dashboard/support', icon: '🚨' },
     ];
 
     const currentTab = navItems.find(item => item.href === pathname)?.label || 'Control';

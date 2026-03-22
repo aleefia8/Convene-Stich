@@ -1,152 +1,92 @@
+/* Settings Privacy — Apple-Inspired */
+
 .screen {
     min-height: 100vh;
     background: var(--color-bg-primary);
+    padding-bottom: 120px;
+    animation: fadeIn 0.4s var(--ease-apple);
+}
+
+@media (min-width: 768px) {
+    .screen { max-width: 600px; margin: 0 auto; }
 }
 
 .content {
-    padding: var(--space-lg);
-    padding-bottom: 100px;
-}
-
-.section {
-    margin-bottom: var(--space-xl);
+    padding: var(--space-6);
 }
 
 .loading {
     display: flex;
     justify-content: center;
-    align-items: center;
-    padding: var(--space-2xl);
+    padding: var(--space-10);
     color: var(--color-text-tertiary);
-    font-size: var(--text-base);
+}
+
+.section {
+    margin-bottom: var(--space-8);
 }
 
 .sectionTitle {
-    font-size: var(--text-sm);
-    font-weight: 600;
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-semibold);
     color: var(--color-text-tertiary);
+    letter-spacing: var(--tracking-wider);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: var(--space-md);
+    margin-bottom: var(--space-4);
 }
 
-/* Radio Group */
-.radioGroup {
+.optionList {
     display: flex;
     flex-direction: column;
-    gap: var(--space-sm);
+    gap: var(--space-3);
 }
 
-.radioLabel {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-md);
-    padding: var(--space-md);
-    background: var(--color-bg-tertiary);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    transition: all var(--transition-base);
-}
-
-.radioLabel:hover {
-    border-color: var(--color-primary-muted);
-}
-
-.radio {
-    display: none;
-}
-
-.radioMark {
-    width: 22px;
-    height: 22px;
-    border: 2px solid var(--color-border);
-    border-radius: var(--radius-full);
-    position: relative;
-    flex-shrink: 0;
-    margin-top: 2px;
-    transition: all var(--transition-base);
-}
-
-.radio:checked+.radioMark {
-    border-color: var(--color-primary);
-}
-
-.radio:checked+.radioMark::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 12px;
-    height: 12px;
-    background: var(--color-primary);
-    border-radius: var(--radius-full);
-}
-
-.radioContent {
-    flex: 1;
-}
-
-.radioText {
-    display: block;
-    font-size: var(--text-base);
-    font-weight: 600;
-    color: var(--color-text-primary);
-    margin-bottom: var(--space-xs);
-}
-
-.radioDesc {
-    display: block;
-    font-size: var(--text-sm);
-    color: var(--color-text-tertiary);
-}
-
-/* Toggle List */
-.toggleList {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-}
-
-.toggleItem {
+.optionItem {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-md);
-    padding: var(--space-md);
-    background: var(--color-bg-tertiary);
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background: var(--color-bg-card);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-xl);
+    transition: all var(--transition-fast);
 }
 
-.toggleInfo {
+.optionItem:hover {
+    border-color: var(--color-border-hover);
+}
+
+.optionIcon {
+    font-size: var(--text-xl);
+    flex-shrink: 0;
+}
+
+.optionInfo {
     flex: 1;
 }
 
-.toggleLabel {
-    display: block;
+.optionLabel {
     font-size: var(--text-base);
-    font-weight: 600;
+    font-weight: var(--weight-medium);
     color: var(--color-text-primary);
-    margin-bottom: var(--space-xs);
 }
 
-.toggleDesc {
-    display: block;
+.optionDesc {
     font-size: var(--text-sm);
     color: var(--color-text-tertiary);
+    margin-top: var(--space-1);
 }
 
+/* Toggle */
 .toggle {
-    width: 50px;
+    width: 48px;
     height: 28px;
-    background: var(--color-bg-card);
+    background: var(--color-bg-secondary);
     border: none;
     border-radius: var(--radius-full);
     position: relative;
     cursor: pointer;
-    transition: background var(--transition-base);
+    transition: background var(--transition-fast);
     flex-shrink: 0;
 }
 
@@ -156,18 +96,69 @@
 
 .toggleKnob {
     position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 24px;
-    height: 24px;
-    background: var(--color-text-tertiary);
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    background: white;
     border-radius: var(--radius-full);
-    transition: all var(--transition-base);
+    transition: left var(--transition-fast);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
 
 .toggle.toggleOn .toggleKnob {
-    left: 24px;
-    background: #000;
+    left: 23px;
+}
+
+/* Checkbox */
+.checkboxLabel {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.checkboxLabel:hover {
+    border-color: var(--color-border-hover);
+}
+
+.checkbox {
+    display: none;
+}
+
+.checkmark {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+    transition: all var(--transition-fast);
+}
+
+.checkbox:checked+.checkmark {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.checkbox:checked+.checkmark::after {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: translate(6px, 2px) rotate(45deg);
+}
+
+/* Lock Info */
+.lockIcon {
+    font-size: var(--text-xl);
+    margin-right: var(--space-2);
 }
 
 /* Footer */
@@ -176,30 +167,39 @@
     bottom: 0;
     left: 0;
     right: 0;
-    padding: var(--space-lg);
-    background: var(--color-bg-secondary);
+    padding: var(--space-5);
+    background: var(--color-bg-primary);
     border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+    .footer { max-width: 600px; margin: 0 auto; }
 }
 
 .saveButton {
     width: 100%;
-    padding: var(--space-md);
+    padding: var(--space-3);
+    font-family: var(--font-primary);
     background: var(--color-primary);
     border: none;
     border-radius: var(--radius-full);
     font-size: var(--text-base);
-    font-weight: 700;
-    color: #000;
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-inverse);
     cursor: pointer;
     transition: all var(--transition-base);
 }
 
 .saveButton:hover:not(:disabled) {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 20px rgba(229, 180, 65, 0.3);
+    background: var(--color-primary-hover);
 }
 
 .saveButton:disabled {
-    opacity: 0.6;
+    opacity: 0.4;
     cursor: not-allowed;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }

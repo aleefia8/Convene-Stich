@@ -1,149 +1,124 @@
+/* Settings Billing — Apple-Inspired */
+
 .screen {
     min-height: 100vh;
     background: var(--color-bg-primary);
+    animation: fadeIn 0.4s var(--ease-apple);
+}
+
+@media (min-width: 768px) {
+    .screen { max-width: 600px; margin: 0 auto; }
 }
 
 .content {
-    padding: var(--space-lg);
+    padding: var(--space-6);
 }
 
-/* Summary */
-.summary {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-md);
-    margin-bottom: var(--space-xl);
-}
-
-.summaryItem {
-    padding: var(--space-lg);
-    background: var(--color-bg-tertiary);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    text-align: center;
-}
-
-.summaryLabel {
-    display: block;
-    font-size: var(--text-sm);
+.loading {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-10);
     color: var(--color-text-tertiary);
-    margin-bottom: var(--space-xs);
 }
 
-.summaryValue {
-    display: block;
-    font-size: var(--text-2xl);
-    font-weight: 700;
-    color: var(--color-text-primary);
-}
-
-/* Section */
 .section {
-    margin-bottom: var(--space-xl);
+    margin-bottom: var(--space-8);
 }
 
 .sectionTitle {
-    font-size: var(--text-sm);
-    font-weight: 600;
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-semibold);
     color: var(--color-text-tertiary);
+    letter-spacing: var(--tracking-wider);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: var(--space-md);
+    margin-bottom: var(--space-4);
 }
 
-/* Transaction List */
-.transactionList {
+.billingList {
     display: flex;
     flex-direction: column;
-    gap: var(--space-sm);
+    gap: var(--space-3);
 }
 
-.transactionItem {
+.billingItem {
     display: flex;
     align-items: center;
-    gap: var(--space-md);
-    padding: var(--space-md);
-    background: var(--color-bg-tertiary);
+    justify-content: space-between;
+    padding: var(--space-4);
+    background: var(--color-bg-card);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-xl);
 }
 
-.transactionIcon {
-    width: 44px;
-    height: 44px;
-    background: var(--color-bg-elevated);
-    border-radius: var(--radius-md);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: var(--text-xl);
-    flex-shrink: 0;
-}
-
-.transactionInfo {
+.billingInfo {
     flex: 1;
-    min-width: 0;
 }
 
-.transactionName {
-    display: block;
-    font-size: var(--text-base);
-    font-weight: 600;
+.billingTitle {
+    font-weight: var(--weight-medium);
     color: var(--color-text-primary);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    margin-bottom: var(--space-1);
 }
 
-.transactionDate {
-    display: block;
+.billingDate {
     font-size: var(--text-sm);
     color: var(--color-text-tertiary);
-}
-
-.transactionAmount {
-    text-align: right;
-    flex-shrink: 0;
 }
 
 .amount {
-    display: block;
-    font-size: var(--text-base);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
     color: var(--color-text-primary);
 }
 
 .amount.refunded {
-    text-decoration: line-through;
     color: var(--color-text-tertiary);
+    text-decoration: line-through;
 }
 
-.refundedBadge {
-    display: inline-block;
-    font-size: var(--text-xs);
-    color: var(--color-warning);
-    margin-top: var(--space-xs);
-}
-
-/* Download Button */
 .downloadButton {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-sm);
-    padding: var(--space-md);
-    background: var(--color-bg-tertiary);
+    padding: var(--space-2) var(--space-4);
+    font-family: var(--font-primary);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    background: transparent;
+    color: var(--color-accent-blue);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    font-size: var(--text-base);
-    font-weight: 600;
-    color: var(--color-text-secondary);
+    border-radius: var(--radius-full);
     cursor: pointer;
-    transition: all var(--transition-base);
+    transition: all var(--transition-fast);
 }
 
 .downloadButton:hover {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
+    border-color: var(--color-accent-blue);
+    background: rgba(59, 130, 246, 0.05);
+}
+
+.emptyState {
+    text-align: center;
+    padding: var(--space-10);
+    color: var(--color-text-tertiary);
+}
+
+.emptyIcon {
+    font-size: 48px;
+    margin-bottom: var(--space-3);
+}
+
+.emptyTitle {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-secondary);
+}
+
+.emptyText {
+    font-size: var(--text-sm);
+    margin-top: var(--space-1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }

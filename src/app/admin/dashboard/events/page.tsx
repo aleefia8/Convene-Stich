@@ -38,7 +38,9 @@ export default function EventsAdminPage() {
                             </div>
                             <div className={styles.actions}>
                                 <button className={styles.actionBtn}>Audit</button>
-                                <button className={styles.actionBtn}>Pin</button>
+                                <button className={styles.actionBtn}>Feature</button>
+                                <button className={styles.actionBtn}>Publish</button>
+                                <button className={styles.actionBtnDestructive}>Delete</button>
                             </div>
                         </div>
                     ))}

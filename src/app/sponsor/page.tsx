@@ -52,95 +52,96 @@ const sponsorData = {
 
 export default function SponsorHubPage() {
     return (
-        <div className={styles.screen}>
-            <header className={styles.header}>
-                <div className={styles.greeting}>
-                    <h1 className={styles.title}>Welcome Back, {sponsorData.company}</h1>
-                    <p className={styles.subtitle}>Managing 4 Active Partnerships</p>
-                </div>
-            </header>
-
+        <div className={`${styles.screen} container-lg`}>
             <HubHeader type="sponsor" />
 
-            {/* Active Partnerships */}
-            <section className={styles.section}>
-                <div className={styles.sectionHeader}>
-                    <h2 className={styles.sectionTitle}>Active Partnerships</h2>
-                    <Link href="/sponsor/partnerships" className={styles.viewAll}>View All</Link>
-                </div>
-                <div className={styles.partnershipScroll}>
-                    {sponsorData.activePartnerships.map((partnership) => (
-                        <Link href={`/sponsor/partnerships/${partnership.id}`} key={partnership.id} className={styles.partnershipCard}>
-                            <div
-                                className={styles.partnershipImage}
-                                style={{ backgroundImage: `url(${partnership.image})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
-                            ></div>
-                            <div className={styles.partnershipContent}>
-                                <h3 className={styles.partnershipName}>{partnership.name}</h3>
-                                <span className={styles.partnershipStatus}>{partnership.status} · {partnership.date}</span>
+            <div className={styles.dashboardGrid}>
+                {/* Main Content Column */}
+                <div className={styles.mainColumn}>
+                    {/* Impact Snapshot */}
+                    <section className={styles.section}>
+                        <h2 className={styles.sectionTitle}>Impact Snapshot</h2>
+                        <div className={styles.impactGrid}>
+                            <div className={styles.impactCard}>
+                                <span className={styles.impactValue}>{sponsorData.impactSnapshot.ticketsFunded}</span>
+                                <span className={styles.impactLabel}>Tickets Funded</span>
                             </div>
-                        </Link>
-                    ))}
-                </div>
-            </section>
-
-            {/* Impact Snapshot */}
-            <section className={styles.section}>
-                <h2 className={styles.sectionTitle}>Impact Snapshot</h2>
-                <div className={styles.impactGrid}>
-                    <div className={styles.impactCard}>
-                        <span className={styles.impactValue}>{sponsorData.impactSnapshot.ticketsFunded}</span>
-                        <span className={styles.impactLabel}>Tickets Funded</span>
-                    </div>
-                    <div className={styles.impactCard}>
-                        <span className={styles.impactValue}>{sponsorData.impactSnapshot.eventsSupported}</span>
-                        <span className={styles.impactLabel}>Events Supported</span>
-                    </div>
-                </div>
-
-                <div className={styles.careerBreakdown}>
-                    <h3 className={styles.breakdownTitle}>CAREER STAGES SUPPORTED</h3>
-                    <div className={styles.breakdownBars}>
-                        <div className={styles.breakdownItem}>
-                            <div className={styles.breakdownLabel}>
-                                <span>Early Career</span>
-                                <span>{sponsorData.impactSnapshot.careerStages.earlyCareer}%</span>
-                            </div>
-                            <div className={styles.breakdownBar}>
-                                <div className={styles.breakdownFill} style={{ width: `${sponsorData.impactSnapshot.careerStages.earlyCareer}%` }}></div>
+                            <div className={styles.impactCard}>
+                                <span className={styles.impactValue}>{sponsorData.impactSnapshot.eventsSupported}</span>
+                                <span className={styles.impactLabel}>Events Supported</span>
                             </div>
                         </div>
-                        <div className={styles.breakdownItem}>
-                            <div className={styles.breakdownLabel}>
-                                <span>Mid-Senior</span>
-                                <span>{sponsorData.impactSnapshot.careerStages.midSenior}%</span>
-                            </div>
-                            <div className={styles.breakdownBar}>
-                                <div className={styles.breakdownFill} style={{ width: `${sponsorData.impactSnapshot.careerStages.midSenior}%` }}></div>
+
+                        <div className={styles.careerBreakdown}>
+                            <h3 className={styles.breakdownTitle}>CAREER STAGES SUPPORTED</h3>
+                            <div className={styles.breakdownBars}>
+                                <div className={styles.breakdownItem}>
+                                    <div className={styles.breakdownLabel} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 'var(--space-1)' }}>
+                                        <span>Early Career</span>
+                                        <span>{sponsorData.impactSnapshot.careerStages.earlyCareer}%</span>
+                                    </div>
+                                    <div className={styles.breakdownBar}>
+                                        <div className={styles.breakdownFill} style={{ width: `${sponsorData.impactSnapshot.careerStages.earlyCareer}%` }}></div>
+                                    </div>
+                                </div>
+                                <div className={styles.breakdownItem}>
+                                    <div className={styles.breakdownLabel} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 'var(--space-1)' }}>
+                                        <span>Mid-Senior</span>
+                                        <span>{sponsorData.impactSnapshot.careerStages.midSenior}%</span>
+                                    </div>
+                                    <div className={styles.breakdownBar}>
+                                        <div className={styles.breakdownFill} style={{ width: `${sponsorData.impactSnapshot.careerStages.midSenior}%` }}></div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </section>
+                    </section>
 
-            {/* Smart Nudges */}
-            <section className={styles.section}>
-                <h2 className={styles.sectionTitle}>Smart Nudges</h2>
-                <div className={styles.nudgesList}>
-                    {sponsorData.smartNudges.map((nudge) => (
-                        <div key={nudge.id} className={`${styles.nudgeCard} ${nudge.highlight ? styles.nudgeHighlight : ''}`}>
-                            <span className={styles.nudgeIcon}>{nudge.icon}</span>
-                            <div className={styles.nudgeContent}>
-                                <h4 className={styles.nudgeTitle}>{nudge.title}</h4>
-                                <p className={styles.nudgeDescription}>{nudge.description}</p>
-                                <button className={styles.nudgeAction}>{nudge.action}</button>
-                            </div>
+                    {/* Active Partnerships */}
+                    <section className={styles.section}>
+                        <div className={styles.sectionHeader}>
+                            <h2 className={styles.sectionTitle}>Active Partnerships</h2>
+                            <Link href="/sponsor/partnerships" className={styles.viewAll}>View All</Link>
                         </div>
-                    ))}
+                        <div className={styles.partnershipGrid}>
+                            {sponsorData.activePartnerships.map((partnership) => (
+                                <Link href={`/sponsor/partnerships/${partnership.id}`} key={partnership.id} className={styles.partnershipCard}>
+                                    <div
+                                        className={styles.partnershipImage}
+                                        style={{ backgroundImage: `url(${partnership.image})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
+                                    ></div>
+                                    <div className={styles.partnershipContent}>
+                                        <h3 className={styles.partnershipName}>{partnership.name}</h3>
+                                        <span className={styles.partnershipStatus}>{partnership.status} · {partnership.date}</span>
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
+                    </section>
                 </div>
-            </section>
 
-            <BottomNav variant="attendee" />
+                {/* Sidebar Column */}
+                <div className={styles.sidebarColumn}>
+                    {/* Smart Nudges */}
+                    <section className={styles.section}>
+                        <h2 className={styles.sectionTitle}>Smart Nudges</h2>
+                        <div className={styles.nudgesList}>
+                            {sponsorData.smartNudges.map((nudge) => (
+                                <div key={nudge.id} className={`${styles.nudgeCard} ${nudge.highlight ? styles.nudgeHighlight : ''}`}>
+                                    <span className={styles.nudgeIcon}>{nudge.icon}</span>
+                                    <div className={styles.nudgeContent}>
+                                        <h4 className={styles.nudgeTitle}>{nudge.title}</h4>
+                                        <p className={styles.nudgeDescription}>{nudge.description}</p>
+                                        <button className="btn btn-secondary btn-sm btn-full">{nudge.action}</button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <BottomNav />
         </div>
     );
 }
